@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test Plan — SCRUM-4: Login page for Mobile app</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1f2933; line-height: 1.45; margin: 0; }
+  .brand { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #5a2ca0; padding-bottom: 8px; margin-bottom: 14px; }
+  .logo { border: 1.5px dashed #9aa5b1; color: #616e7c; font-size: 8.5pt; padding: 10px 12px; text-align: center; width: 150px; }
+  .brand .co { text-align: right; font-size: 9pt; color: #3e4c59; max-width: 60%; }
+  .brand .co b { font-size: 12pt; color: #5a2ca0; }
+  h1 { font-size: 17pt; margin: 0 0 4px; color: #102a43; }
+  h2 { font-size: 13pt; color: #5a2ca0; border-bottom: 1px solid #d9e2ec; padding-bottom: 3px; margin: 20px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 6px; color: #243b53; page-break-after: avoid; }
+  .status { background: #fff4e5; border-left: 4px solid #e8a33d; padding: 7px 10px; margin: 8px 0 12px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.3pt; }
+  th, td { border: 1px solid #cbd2d9; padding: 5px 6px; vertical-align: top; text-align: left; }
+  th { background: #f0e9fa; color: #2d1a50; }
+  tr { page-break-inside: avoid; }
+  .meta td:first-child { width: 28%; font-weight: 600; background: #f8f9fb; }
+  .p0 { color: #b42318; font-weight: 700; } .p1 { color: #b54708; font-weight: 700; } .p2 { color: #3e4c59; font-weight: 700; }
+  ul { margin: 4px 0 8px 18px; padding: 0; } li { margin: 2px 0; }
+  blockquote { margin: 6px 0; padding: 6px 10px; background: #f5f7fa; border-left: 3px solid #9aa5b1; font-style: italic; }
+  .gate { border: 2px solid #b42318; background: #fff5f5; padding: 10px 14px; margin-top: 18px; page-break-inside: avoid; }
+  .gate h2 { color: #b42318; border: none; margin-top: 0; text-align: center; }
+  .sign td { height: 26px; }
+  .small { font-size: 8.5pt; color: #616e7c; }
+</style>
+</head>
+<body>
+
+<div class="brand">
+  <div class="logo">Company logo<br><b>not found</b><br>(misc/company.png missing)</div>
+  <div class="co">
+    <b>VWO — vwo.com</b><br>
+    A "Bingify" product (as written in misc/mycompanydetails.md — please verify spelling)<br>
+    A/B testing platform for websites · ~5,000 employees
+  </div>
+</div>
+
+<h1>Test Plan — SCRUM-4: Login page for Mobile app</h1>
+<div class="status">Status: DRAFT — pending human review. This plan is not approved until a QA owner signs off.</div>
+
+<table class="meta">
+  <tr><td>JIRA key</td><td>SCRUM-4</td></tr>
+  <tr><td>Summary</td><td>Login page for Mobile app</td></tr>
+  <tr><td>Issue type / Priority / Status</td><td>Task / Medium / In Progress</td></tr>
+  <tr><td>Sprint</td><td>SCRUM Sprint 0 (active) — 2026-11-21 to 2026-12-05</td></tr>
+  <tr><td>Assignee / Reporter</td><td>Yogesh Gaikwad / Yogesh Gaikwad</td></tr>
+  <tr><td>Components / Labels / Fix version</td><td>None set</td></tr>
+  <tr><td>Linked issues / Attachments</td><td>None</td></tr>
+  <tr><td>Plan drafted</td><td>2026-12-03</td></tr>
+</table>
+
+<h3>Ticket description (verbatim)</h3>
+<blockquote>
+User should be able to login and navigate to dashboard after using valid user credentials.<br>
+Get success response "201" and success message received.<br>
+Database - Status should be changed to 1 from 0.
+</blockquote>
+
+<h3>Acceptance criteria as derived from the description</h3>
+<p class="small">The ticket has no formal "Acceptance Criteria" section. The three statements below are taken directly from the description and used for traceability only. No criteria have been added.</p>
+<table>
+  <tr><th style="width:10%">ID</th><th>Statement (from ticket)</th></tr>
+  <tr><td>AC-1</td><td>A user with valid credentials can log in and is navigated to the dashboard.</td></tr>
+  <tr><td>AC-2</td><td>A successful login returns response code "201" and a success message.</td></tr>
+  <tr><td>AC-3</td><td>In the database, the status changes from 0 to 1.</td></tr>
+</table>
+
+<h2>1. Scope &amp; Objectives</h2>
+<ul>
+  <li><b>In scope:</b> Mobile app login page: valid-credential login, navigation to the dashboard, the login API response (code and message), and the DB status change from 0 to 1. Negative, boundary and field-validation paths are included as <i>proposed</i> coverage pending answers to the gaps in Section 2.</li>
+  <li><b>Out of scope (unless the author confirms otherwise):</b> registration/sign-up, forgot/reset password, SSO/social login, MFA, dashboard content and functionality beyond the landing, and web (desktop) login.</li>
+  <li><b>Objective:</b> Confirm that AC-1 to AC-3 pass on the agreed mobile platforms, that invalid attempts are rejected safely, and that every gap in Section 2 is resolved or recorded as an accepted risk before sign-off.</li>
+</ul>
+
+<h2>2. Gaps &amp; Questions for the author</h2>
+<h3>2a. Requirement checklist results</h3>
+<table>
+  <tr><th>Checklist item</th><th style="width:9%">Result</th><th>Note</th></tr>
+  <tr><td>Clear user story / goal</td><td>⚠️</td><td>The goal is implied, not written as "As a… I want… so that…". The user role is not stated.</td></tr>
+  <tr><td>Testable acceptance criteria</td><td>⚠️</td><td>The AC section is missing. Three statements in the description are partly testable.</td></tr>
+  <tr><td>Happy path fully described</td><td>⚠️</td><td>The login fields and dashboard landing state are undefined.</td></tr>
+  <tr><td>Negative / error paths</td><td>❌</td><td>No invalid-credential, network-error or server-error behaviour is described.</td></tr>
+  <tr><td>Boundary &amp; empty states</td><td>❌</td><td>No field lengths, empty fields or format rules are given.</td></tr>
+  <tr><td>State transitions</td><td>⚠️</td><td>The status changes 0 → 1, but the reverse (logout/expiry) is undefined.</td></tr>
+  <tr><td>Test data specified</td><td>❌</td><td>No test accounts or account states are specified.</td></tr>
+  <tr><td>Environment / flags</td><td>❌</td><td>The build, environment and feature flag are not named.</td></tr>
+  <tr><td>External dependencies</td><td>❌</td><td>The auth service/API endpoint is not named.</td></tr>
+  <tr><td>Preconditions</td><td>❌</td><td>The required account state (registered, verified, active) is not stated.</td></tr>
+  <tr><td>Performance</td><td>❌</td><td>No response-time expectation is given.</td></tr>
+  <tr><td>Security / authorization</td><td>❌</td><td>Lockout, password masking, token handling and roles are not covered.</td></tr>
+  <tr><td>Accessibility</td><td>❌</td><td>Not mentioned.</td></tr>
+  <tr><td>i18n / localization</td><td>❌</td><td>Not mentioned.</td></tr>
+  <tr><td>Audit / logging</td><td>⚠️</td><td>Only the DB status flag is mentioned.</td></tr>
+  <tr><td>Regression impact</td><td>❌</td><td>Not mentioned.</td></tr>
+  <tr><td>Backward compatibility</td><td>❌</td><td>Supported app/OS versions are not mentioned.</td></tr>
+  <tr><td>Device / OS matrix</td><td>❌</td><td>The ticket does not say whether the app is iOS, Android or both.</td></tr>
+  <tr><td>Rollback / feature flag</td><td>❌</td><td>Not mentioned.</td></tr>
+  <tr><td>No ambiguous wording</td><td>⚠️</td><td>"Status", "success message" and "valid user credentials" are undefined.</td></tr>
+  <tr><td>Terms defined consistently</td><td>⚠️</td><td>The type of "credentials" (email, username or phone) is undefined.</td></tr>
+  <tr><td>Mockups / designs linked</td><td>❌</td><td>No attachments or design links.</td></tr>
+</table>
+
+<h3>2b. Questions for the author</h3>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:15%">Area</th><th style="width:30%">Finding</th><th>Question to author</th></tr>
+  <tr><td>G1</td><td>Acceptance criteria</td><td>❌ There is no AC section. Requirements appear only as free text.</td><td>Can formal, numbered AC be added to the ticket? Are AC-1 to AC-3 in this plan the complete intended set?</td></tr>
+  <tr><td>G2</td><td>Credentials</td><td>⚠️ "Valid user credentials" is undefined.</td><td>What are the login fields (email, username or phone, plus password)? What validation rules apply (format, min/max length, case sensitivity, trimming)?</td></tr>
+  <tr><td>G3</td><td>Response code</td><td>⚠️ "201" (Created) is unusual for a login. Many login APIs return 200.</td><td>Is 201 the confirmed expected code? Which endpoint and method? What is the response body (token, user object)?</td></tr>
+  <tr><td>G4</td><td>Success message</td><td>⚠️ The message text and location are undefined.</td><td>What is the exact message text? Is it shown in the UI (toast/banner) or only in the API response? How long is it displayed?</td></tr>
+  <tr><td>G5</td><td>DB status</td><td>⚠️ "Status should be changed to 1 from 0" has no table, column or meaning.</td><td>Which table/column holds it? What do 0 and 1 mean (logged in, first login, active)? When does it revert to 0 (logout, session expiry, app kill, uninstall)? What happens if it is already 1 (second device)?</td></tr>
+  <tr><td>G6</td><td>Negative paths</td><td>❌ No error behaviour is defined.</td><td>What are the expected messages and response codes for a wrong password, an unknown user, empty fields, a locked/inactive account, and a server error?</td></tr>
+  <tr><td>G7</td><td>Security</td><td>❌ No security requirements.</td><td>Is there account lockout after N failed attempts? Password masking with a show/hide toggle? Session or token expiry? Is "Remember me" / biometric login in scope?</td></tr>
+  <tr><td>G8</td><td>Platforms</td><td>❌ No device or OS matrix.</td><td>iOS, Android or both? What are the minimum OS versions and the target devices or screen sizes? Native or hybrid app?</td></tr>
+  <tr><td>G9</td><td>Dashboard</td><td>⚠️ The dashboard landing state is undefined.</td><td>What must be visible on the dashboard to count as a successful "navigate to dashboard"? Does the Back button return to the login screen after login?</td></tr>
+  <tr><td>G10</td><td>Product context</td><td>⚠️ The company profile describes VWO as a website A/B-testing product. The ticket is for a mobile app.</td><td>Which product or app is this login for? Is it a VWO mobile app or a separate project? Are any roles or plan tiers involved?</td></tr>
+  <tr><td>G11</td><td>Network / offline</td><td>❌ Not mentioned.</td><td>What is the expected behaviour on no network, a slow network or a timeout during login? Is there retry behaviour?</td></tr>
+  <tr><td>G12</td><td>Non-functional</td><td>❌ No performance, accessibility or localization requirements.</td><td>Is there a target login response time? Are accessibility requirements (screen reader, font scaling) or localization required?</td></tr>
+  <tr><td>G13</td><td>Environment &amp; data</td><td>❌ No environment, build or test accounts.</td><td>Which environment and build should be tested? Who provides test accounts in each state (active, inactive, locked)? Will QA have DB read access to verify AC-3?</td></tr>
+  <tr><td>G14</td><td>Designs</td><td>❌ No mockups.</td><td>Are there UI designs for the login page, error states and success message?</td></tr>
+</table>
+
+<h2>3. Test Scenarios (P0/P1/P2)</h2>
+<p class="small">P0 = blocks release / core AC · P1 = important behaviour (mostly proposed, pending answers to the gaps) · P2 = nice-to-have / non-functional. Scenarios mapped to a gap are <b>proposed</b>; their expected results depend on the author's answer.</p>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:7%">Priority</th><th style="width:11%">Type</th><th>Scenario</th><th style="width:15%">Maps to</th></tr>
+  <tr><td>TS-01</td><td class="p0">P0</td><td>Positive</td><td>Log in with valid credentials and verify that the user lands on the dashboard.</td><td>AC-1</td></tr>
+  <tr><td>TS-02</td><td class="p0">P0</td><td>Positive (API)</td><td>Verify that a successful login returns response code 201 and a success message in the response.</td><td>AC-2, G3</td></tr>
+  <tr><td>TS-03</td><td class="p0">P0</td><td>Positive (UI)</td><td>Verify that the success message is shown to the user after a successful login (text per G4).</td><td>AC-2, G4</td></tr>
+  <tr><td>TS-04</td><td class="p0">P0</td><td>Positive (DB)</td><td>Verify that the user's status is 0 before login and 1 after a successful login.</td><td>AC-3, G5</td></tr>
+  <tr><td>TS-05</td><td class="p0">P0</td><td>Negative (DB)</td><td>After a failed login, verify that the status remains 0 and no success code or message is returned.</td><td>AC-2, AC-3, G6</td></tr>
+  <tr><td>TS-06</td><td class="p0">P0</td><td>Negative</td><td>Log in with a valid username and a wrong password. Verify that login is rejected with an error and the user is not navigated to the dashboard.</td><td>AC-1, G6</td></tr>
+  <tr><td>TS-07</td><td class="p0">P0</td><td>Negative</td><td>Log in with an unregistered username or email. Verify that login is rejected and the error does not reveal whether the account exists.</td><td>G6, G7</td></tr>
+  <tr><td>TS-08</td><td class="p1">P1</td><td>Negative</td><td>Submit with both fields empty, an empty username, or an empty password. Verify the validation messages and that no API call is made (if client-side validation applies).</td><td>G2, G6</td></tr>
+  <tr><td>TS-09</td><td class="p1">P1</td><td>Boundary</td><td>Check the username/password at minimum length, minimum−1, maximum and maximum+1 lengths.</td><td>G2</td></tr>
+  <tr><td>TS-10</td><td class="p1">P1</td><td>Negative</td><td>Enter an invalid username format (e.g. a malformed email, if email is the identifier).</td><td>G2</td></tr>
+  <tr><td>TS-11</td><td class="p1">P1</td><td>Boundary</td><td>Enter leading/trailing spaces and different letter case in the username and password. Verify trimming and case-sensitivity behaviour.</td><td>G2</td></tr>
+  <tr><td>TS-12</td><td class="p1">P1</td><td>Security</td><td>Make repeated failed login attempts. Verify lockout or throttling behaviour and the status of the locked account.</td><td>G7</td></tr>
+  <tr><td>TS-13</td><td class="p1">P1</td><td>Security</td><td>Verify that the password field is masked and that the show/hide toggle works (if present).</td><td>G7</td></tr>
+  <tr><td>TS-14</td><td class="p1">P1</td><td>Negative</td><td>Log in with an inactive, disabled or locked account. Verify the specific error and that the status stays 0.</td><td>G6, G5</td></tr>
+  <tr><td>TS-15</td><td class="p1">P1</td><td>Negative</td><td>Attempt login with no network, a slow network or a server timeout. Verify the error handling and that the app does not crash.</td><td>G11</td></tr>
+  <tr><td>TS-16</td><td class="p1">P1</td><td>Negative (API)</td><td>Simulate a server error (5xx) during login. Verify the user-facing error and that no partial state change occurs (status stays 0).</td><td>G6, G5</td></tr>
+  <tr><td>TS-17</td><td class="p1">P1</td><td>State</td><td>Log out after a login and verify the expected status value (per G5). Log in again and verify that the status becomes 1.</td><td>AC-3, G5</td></tr>
+  <tr><td>TS-18</td><td class="p1">P1</td><td>State</td><td>Log in on a second device while the status is already 1. Verify the expected behaviour (allowed, blocked or first session invalidated).</td><td>G5, G7</td></tr>
+  <tr><td>TS-19</td><td class="p1">P1</td><td>Navigation</td><td>After a successful login, press Back on the device. Verify that the user is not returned to the login page (or the behaviour defined in G9).</td><td>AC-1, G9</td></tr>
+  <tr><td>TS-20</td><td class="p1">P1</td><td>Security</td><td>Verify that credentials are sent over HTTPS only and that the password is not logged or visible in API/app logs.</td><td>G7</td></tr>
+  <tr><td>TS-21</td><td class="p1">P1</td><td>Compatibility</td><td>Run TS-01 to TS-04 on each agreed platform, OS version and device size in the matrix.</td><td>G8</td></tr>
+  <tr><td>TS-22</td><td class="p2">P2</td><td>Interruption</td><td>Background the app, rotate the device, or take an incoming call during login. Verify that the input is kept and the login completes or fails cleanly.</td><td>G8, G11</td></tr>
+  <tr><td>TS-23</td><td class="p2">P2</td><td>Security</td><td>Enter SQL-injection or script strings in the username/password fields. Verify that the input is rejected safely with no server error.</td><td>G7</td></tr>
+  <tr><td>TS-24</td><td class="p2">P2</td><td>Performance</td><td>Measure the time from tapping Login to the dashboard being displayed, against the target (per G12).</td><td>G12</td></tr>
+  <tr><td>TS-25</td><td class="p2">P2</td><td>Accessibility</td><td>Check screen-reader labels on the fields and buttons, behaviour with large font scaling, and touch-target sizes.</td><td>G12</td></tr>
+  <tr><td>TS-26</td><td class="p2">P2</td><td>UI</td><td>Compare the login page layout with the design (once provided): keyboard type for each field, Next/Done key behaviour, and the Login button's enabled/disabled state.</td><td>G14, G2</td></tr>
+</table>
+
+<h2>4. Test Data &amp; Environment</h2>
+<ul>
+  <li><b>Data (to be provided — G13):</b> an active registered user (status = 0), an inactive/disabled user, a locked user, an unregistered identifier, and boundary-length credential strings (pending the rules from G2).</li>
+  <li><b>Environment / build:</b> not specified in the ticket. QA/staging environment, app build number and API base URL are needed (G13).</li>
+  <li><b>Devices / OS:</b> not specified. The platform matrix is needed (G8).</li>
+  <li><b>Tools:</b> an API client to verify the response code and body (AC-2), DB read access or a query helper to verify the status column (AC-3), and network throttling (TS-15).</li>
+  <li><b>Roles / permissions:</b> none stated in the ticket. Whether any user roles or plan tiers affect login is to be confirmed (G10).</li>
+</ul>
+
+<h2>5. Risks &amp; Assumptions</h2>
+<h3>Assumptions made</h3>
+<ul>
+  <li>AC-1 to AC-3 were derived word-for-word from the ticket description, because the ticket has no AC section.</li>
+  <li>"Status" refers to a per-user flag in the database that QA can query. Its exact meaning is unconfirmed (G5).</li>
+  <li>Forgot password, registration, SSO and MFA are treated as out of scope because the ticket does not mention them.</li>
+  <li>Negative, boundary, security and non-functional scenarios are <b>proposed</b> coverage based on standard login risk, not requirements from the ticket.</li>
+</ul>
+<h3>Risks</h3>
+<ul>
+  <li><b>Schedule:</b> the sprint ends on 2026-12-05 (2 days after this draft) and the requirements are still incomplete. Testing may be squeezed.</li>
+  <li><b>Unclear expected results:</b> there are no error messages, validation rules or designs, so most negative tests cannot have fixed expected results yet.</li>
+  <li><b>Response code 201:</b> if this is a spec error, the API or the test expectations will need rework (G3).</li>
+  <li><b>DB status semantics:</b> concurrent sessions or logout could leave the status inconsistent if the 0/1 rules are undefined (G5).</li>
+  <li><b>Security exposure:</b> there is no lockout or throttling requirement, which leaves a brute-force risk (G7).</li>
+  <li><b>Platform coverage:</b> there is no device matrix, which risks gaps in device/OS-specific defects (G8).</li>
+</ul>
+
+<h2>6. Entry / Exit Criteria</h2>
+<ul>
+  <li><b>Entry:</b> the gaps in Section 2 that block P0 tests (G1–G5, G8, G13) are answered; a testable build is deployed to the QA environment; test accounts and DB access are available; this plan is approved by the QA owner.</li>
+  <li><b>Exit:</b> all P0 scenarios pass on every agreed platform; there are no open Critical/High defects; P1 scenarios are executed with any failures triaged; unresolved gaps are recorded as accepted risks by the product owner; the test summary is shared.</li>
+</ul>
+
+<h2>7. Resource Allocation</h2>
+<p>Not specified in the ticket. To be filled in by the QA lead (tester(s), devices, DB/API access owners).</p>
+
+<h2>8. Timelines &amp; Sprint Details</h2>
+<ul>
+  <li><b>Sprint:</b> SCRUM Sprint 0 (active), 2026-11-21 → 2026-12-05.</li>
+  <li><b>Test execution window:</b> not specified. To be agreed once the build and the answers to the gaps are available.</li>
+</ul>
+
+<div class="gate">
+  <h2>— HUMAN REVIEW GATE —</h2>
+  <p><b>I assumed:</b></p>
+  <ul>
+    <li>AC-1 to AC-3 as derived from the description (no AC section exists).</li>
+    <li>The scope boundaries listed in Section 1 (forgot password, registration, SSO and MFA are out of scope).</li>
+    <li>That proposed P1/P2 negative and non-functional scenarios are wanted, subject to the author's answers.</li>
+  </ul>
+  <p><b>I could not confirm:</b></p>
+  <ul>
+    <li>Credential type and validation rules, the exact success and error messages, the meaning of the DB status, whether 201 is correct, the platform matrix, the environment/build, and test accounts.</li>
+    <li>The company logo: <i>misc/company.png</i> does not exist in the skill folder, so a placeholder is shown.</li>
+    <li>The company name spelling "Bingify" in <i>misc/mycompanydetails.md</i>, and how a mobile app relates to VWO's website A/B-testing product (G10).</li>
+  </ul>
+  <p><b>Open questions blocking sign-off:</b> G1, G2, G3, G4, G5, G6, G8, G13. The rest (G7, G9–G12, G14) should be answered or accepted as risks.</p>
+  <p><b>Please approve or edit this plan before I write test cases or automation.</b></p>
+  <table class="sign">
+    <tr><th>Role</th><th>Name</th><th>Decision (Approve / Edit)</th><th>Date</th></tr>
+    <tr><td>QA Owner</td><td></td><td></td><td></td></tr>
+    <tr><td>Ticket Author / PO</td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+</body>
+</html>
