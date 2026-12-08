@@ -1,0 +1,194 @@
+﻿Test case ID,Test Object,Testdata,Preconditions,Steps to reproduce,Expected result,Priority,Status (Pass/Fail),Comment
+TC_VWO_POS_001,[Positive] Login - Valid credentials,Email: valid.user@company.com | Password: Valid@1234,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Click the Email field
+2. Type the valid email
+3. Click the Password field
+4. Type the valid password
+5. Click 'Sign in'",User is authenticated and redirected to the VWO dashboard; user's account name is visible in the header,P1,Not Executed,Core happy path
+TC_VWO_POS_002,[Positive] Login - Enter key submit,Email: valid.user@company.com | Password: Valid@1234,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email in Email field
+2. Type valid password in Password field
+3. Press Enter key",Form submits and user lands on the VWO dashboard,P2,Not Executed,Keyboard submission
+TC_VWO_POS_003,[Positive] Login - Email case insensitivity,Email: VALID.USER@COMPANY.COM | Password: Valid@1234,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type email in uppercase
+2. Type valid password
+3. Click 'Sign in'",Login succeeds; email treated case-insensitively,P2,Not Executed,
+TC_VWO_POS_004,[Positive] Login - Leading/trailing spaces in email,Email: '  valid.user@company.com  ' | Password: Valid@1234,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type email with leading and trailing spaces
+2. Type valid password
+3. Click 'Sign in'",Spaces are trimmed and login succeeds,P3,Not Executed,
+TC_VWO_POS_005,[Positive] Remember Me - Checked,Valid credentials | Remember Me: checked,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email and password
+2. Click 'Remember me' checkbox to check it
+3. Click 'Sign in'
+4. Close the browser completely
+5. Reopen browser and navigate to app.vwo.com",User is still logged in and lands on dashboard without re-entering credentials,P2,Not Executed,PRD: persistent login sessions
+TC_VWO_POS_006,[Positive] Remember Me - Unchecked,Valid credentials | Remember Me: unchecked,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email and password
+2. Ensure 'Remember me' is unchecked
+3. Click 'Sign in'
+4. Close the browser completely
+5. Reopen browser and navigate to app.vwo.com",User is redirected to login page; session not persisted,P2,Not Executed,
+TC_VWO_POS_007,[Positive] Forgot Password - Valid registered email,Email: valid.user@company.com,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Click 'Forgot Password?' link
+2. Type registered email
+3. Click 'Send reset link' / submit",Confirmation message shown; password reset email with secure token link is received,P1,Not Executed,PRD: Forgot Password flow
+TC_VWO_POS_008,[Positive] Forgot Password - Reset with valid token,New Password: NewValid@5678,Reset email received with unexpired link,"1. Open the reset email
+2. Click the reset link
+3. Type new password in 'New password' field
+4. Type same password in 'Confirm password' field
+5. Click 'Reset/Submit'
+6. Log in with new password",Password updated successfully; login with new password succeeds,P1,Not Executed,
+TC_VWO_POS_009,[Positive] 2FA - Valid OTP,Valid credentials | OTP: valid 6-digit code from authenticator,Account has 2FA enabled; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email and password
+2. Click 'Sign in'
+3. Type valid OTP in 2FA field
+4. Click 'Verify'",User is authenticated and lands on dashboard,P1,Not Executed,PRD: Optional 2FA
+TC_VWO_POS_010,[Positive] SSO - Enterprise SAML login,Email from SSO-enabled domain: user@ssoenterprise.com,Organization has SAML SSO configured; Browser open; user navigated to https://app.vwo.com login page,"1. Click 'Sign in with SSO'
+2. Type corporate email
+3. Click 'Continue'
+4. Authenticate on IdP page with valid corporate credentials",User is redirected back to VWO and lands on the dashboard,P1,Not Executed,PRD: SAML/OAuth SSO
+TC_VWO_POS_011,[Positive] Social Login - Google,Valid Google account linked to VWO,Browser open; user navigated to https://app.vwo.com login page,"1. Click 'Sign in with Google'
+2. Select Google account in popup
+3. Grant consent if prompted",User is authenticated and redirected to VWO dashboard,P2,Not Executed,PRD: Optional social login
+TC_VWO_POS_012,[Positive] Social Login - Microsoft,Valid Microsoft account linked to VWO,Browser open; user navigated to https://app.vwo.com login page,"1. Click 'Sign in with Microsoft'
+2. Type Microsoft credentials in popup
+3. Complete authentication",User is authenticated and redirected to VWO dashboard,P3,Not Executed,PRD: Optional social login
+TC_VWO_POS_013,[Positive] Registration link - Free trial,N/A,Browser open; user navigated to https://app.vwo.com login page,1. Click 'Start a free trial' / registration link,User is navigated to the free trial signup page,P2,Not Executed,PRD: Account Registration Link
+TC_VWO_POS_014,[Positive] Logout - Session termination,Valid credentials,User logged in to dashboard,"1. Click profile avatar
+2. Click 'Logout'
+3. Click browser Back button",User returns to login page; Back button does not reveal dashboard content,P1,Not Executed,
+TC_VWO_POS_015,[Positive] Returning user - Context preservation,Valid credentials,User previously worked on a campaign then logged out,"1. Log in with valid credentials
+2. Observe dashboard",Dashboard loads personalized view with recent activity preserved,P3,Not Executed,PRD: Recent Activity
+TC_VWO_NEG_001,[Negative] Login - Invalid password,Email: valid.user@company.com | Password: Wrong@123,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email
+2. Type wrong password
+3. Click 'Sign in'","Error message 'Your email, password, IP address or location did not match' (or equivalent generic error) displayed; user stays on login page",P1,Not Executed,Error must not reveal which field is wrong
+TC_VWO_NEG_002,[Negative] Login - Unregistered email,Email: notregistered@xyz.com | Password: Any@1234,Browser open; user navigated to https://app.vwo.com login page,"1. Type unregistered email
+2. Type any password
+3. Click 'Sign in'",Generic authentication error displayed; no account enumeration,P1,Not Executed,
+TC_VWO_NEG_003,[Negative] Login - Both fields empty,Email: <blank> | Password: <blank>,Browser open; user navigated to https://app.vwo.com login page,"1. Leave both fields blank
+2. Click 'Sign in'",Required-field validation messages shown for Email and Password; no request submitted,P1,Not Executed,
+TC_VWO_NEG_004,[Negative] Login - Email empty,Email: <blank> | Password: Valid@1234,Browser open; user navigated to https://app.vwo.com login page,"1. Leave Email blank
+2. Type password
+3. Click 'Sign in'",'Email is required' validation message shown,P2,Not Executed,
+TC_VWO_NEG_005,[Negative] Login - Password empty,Email: valid.user@company.com | Password: <blank>,Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email
+2. Leave Password blank
+3. Click 'Sign in'",'Password is required' validation message shown,P2,Not Executed,
+TC_VWO_NEG_006,[Negative] Email validation - Missing @,Email: userexample.com,Browser open; user navigated to https://app.vwo.com login page,"1. Type email without '@'
+2. Press Tab to blur the field",Inline 'Enter a valid email address' error shown on blur,P2,Not Executed,PRD: Real-time validation on blur
+TC_VWO_NEG_007,[Negative] Email validation - Missing domain,Email: user@,Browser open; user navigated to https://app.vwo.com login page,"1. Type 'user@'
+2. Press Tab to blur the field",Inline invalid email error shown,P2,Not Executed,
+TC_VWO_NEG_008,[Negative] Email validation - Missing TLD,Email: user@domain,Browser open; user navigated to https://app.vwo.com login page,"1. Type 'user@domain'
+2. Press Tab to blur the field",Inline invalid email error shown,P3,Not Executed,
+TC_VWO_NEG_009,[Negative] Email validation - Multiple @,Email: user@@domain.com,Browser open; user navigated to https://app.vwo.com login page,"1. Type email with double '@'
+2. Press Tab to blur",Inline invalid email error shown,P3,Not Executed,
+TC_VWO_NEG_010,[Negative] Email validation - Spaces inside,Email: user name@domain.com,Browser open; user navigated to https://app.vwo.com login page,"1. Type email containing an internal space
+2. Press Tab to blur",Inline invalid email error shown,P3,Not Executed,
+TC_VWO_NEG_011,[Negative] Email validation - Max length,Email: 255+ character string @domain.com,Browser open; user navigated to https://app.vwo.com login page,"1. Paste a 255+ character email
+2. Click 'Sign in'",Input is restricted or a length validation error is shown; no server error,P3,Not Executed,Boundary value
+TC_VWO_NEG_012,[Negative] Password - Case sensitivity,Email: valid | Password: valid@1234 (lowercase of Valid@1234),Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email
+2. Type password with changed case
+3. Click 'Sign in'",Login fails with generic error; passwords are case-sensitive,P2,Not Executed,
+TC_VWO_NEG_013,[Negative] Password - Only whitespace,Password: '      ',Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email
+2. Type only spaces in Password
+3. Click 'Sign in'",Validation/authentication error shown; login fails,P3,Not Executed,
+TC_VWO_NEG_014,[Negative] Login - Deactivated account,Credentials of a deactivated account,Account deactivated by admin; Browser open; user navigated to https://app.vwo.com login page,"1. Type email and password of deactivated account
+2. Click 'Sign in'",Login denied with message indicating account is inactive / contact admin,P2,Not Executed,
+TC_VWO_NEG_015,[Negative] Forgot Password - Unregistered email,Email: notregistered@xyz.com,Browser open; user navigated to https://app.vwo.com login page,"1. Click 'Forgot Password?'
+2. Type unregistered email
+3. Click submit",Same generic confirmation as registered email (no enumeration); no email sent,P2,Not Executed,
+TC_VWO_NEG_016,[Negative] Forgot Password - Expired token,Reset link older than expiry window,Reset email received; token expired,1. Click the expired reset link,'Link expired' message shown with option to request a new link,P2,Not Executed,
+TC_VWO_NEG_017,[Negative] Forgot Password - Reused token,Already-used reset link,Password already reset once using the link,1. Click the same reset link again,Link rejected as invalid/used,P2,Not Executed,
+TC_VWO_NEG_018,[Negative] Forgot Password - Mismatched confirm password,New: NewValid@5678 | Confirm: NewValid@9999,Valid reset link opened,"1. Type new password
+2. Type different confirm password
+3. Click submit",'Passwords do not match' error shown; password not changed,P2,Not Executed,
+TC_VWO_NEG_019,[Negative] Forgot Password - Weak new password,New Password: 12345,Valid reset link opened,"1. Type weak password
+2. Observe strength indicator
+3. Click submit",Strength indicator shows 'Weak'; complexity error shown; password not changed,P2,Not Executed,PRD: Password complexity & strength indicator
+TC_VWO_NEG_020,[Negative] 2FA - Invalid OTP,OTP: 000000,Account has 2FA enabled; credentials accepted,"1. Type incorrect OTP
+2. Click 'Verify'",'Invalid code' error shown; user not logged in,P1,Not Executed,
+TC_VWO_NEG_021,[Negative] 2FA - Expired OTP,OTP generated >30s ago,Account has 2FA enabled; credentials accepted,"1. Wait for OTP to expire
+2. Type expired OTP
+3. Click 'Verify'",Code rejected as expired/invalid,P2,Not Executed,
+TC_VWO_NEG_022,[Negative] SSO - Non-SSO domain,Email: user@nonsso.com,Browser open; user navigated to https://app.vwo.com login page,"1. Click 'Sign in with SSO'
+2. Type email from domain without SSO
+3. Click 'Continue'",Message stating SSO is not configured for this domain,P3,Not Executed,
+TC_VWO_NEG_023,[Negative] Session - Timeout,Valid credentials,"Session timeout configured (e.g., 30 min)","1. Log in
+2. Remain idle beyond timeout
+3. Click any dashboard link",User is redirected to login page with 'Session expired' message,P2,Not Executed,PRD: Configurable timeout
+TC_VWO_NEG_024,[Negative] Network - Offline during submit,Valid credentials,DevTools network set to Offline,"1. Type valid credentials
+2. Click 'Sign in'",User-friendly network error shown; no blank page or crash,P3,Not Executed,
+TC_VWO_SEC_001,[Security] Brute force - Rate limiting / lockout,Valid email | 10 wrong passwords,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email
+2. Type wrong password and click 'Sign in' 10 times consecutively","After threshold, further attempts are throttled/blocked or CAPTCHA shown; account lockout message displayed",P1,Not Executed,PRD: Rate limiting
+TC_VWO_SEC_002,[Security] SQL Injection - Email field,Email: ' OR '1'='1' -- | Password: any,Browser open; user navigated to https://app.vwo.com login page,"1. Type SQL payload in Email field
+2. Type any password
+3. Click 'Sign in'",Input rejected/handled safely; no authentication bypass; no DB error exposed,P1,Not Executed,OWASP
+TC_VWO_SEC_003,[Security] SQL Injection - Password field,Email: valid | Password: ' OR 1=1 --,Browser open; user navigated to https://app.vwo.com login page,"1. Type valid email
+2. Type SQL payload in Password
+3. Click 'Sign in'",Login fails with generic error; no bypass,P1,Not Executed,OWASP
+TC_VWO_SEC_004,[Security] XSS - Email field,Email: <script>alert('xss')</script>,Browser open; user navigated to https://app.vwo.com login page,"1. Type XSS payload in Email
+2. Press Tab to blur
+3. Click 'Sign in'",Script is not executed; input is encoded/escaped in any error display,P1,Not Executed,OWASP
+TC_VWO_SEC_005,[Security] HTTPS enforcement,URL: http://app.vwo.com,N/A,"1. Type http:// URL in address bar
+2. Press Enter",Redirected to https://; valid TLS certificate; HSTS header present,P1,Not Executed,PRD: HTTPS enforcement
+TC_VWO_SEC_006,[Security] Password masking,Password: Valid@1234,Browser open; user navigated to https://app.vwo.com login page,"1. Type password in Password field
+2. Observe field",Characters are masked; value not visible in page source/DOM attribute,P1,Not Executed,
+TC_VWO_SEC_007,[Security] Password show/hide toggle,Password: Valid@1234,Browser open; user navigated to https://app.vwo.com login page,"1. Type password
+2. Click eye/show icon
+3. Click it again",Password toggles between visible and masked,P3,Not Executed,
+TC_VWO_SEC_008,[Security] Credentials not in URL,Valid credentials,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Log in with valid credentials
+2. Inspect URL and browser history",Email/password never appear in URL or query string; sent via POST body,P1,Not Executed,
+TC_VWO_SEC_009,[Security] Session cookie attributes,Valid credentials,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page,"1. Log in
+2. Open DevTools > Application > Cookies
+3. Inspect session cookie","Session cookie has Secure, HttpOnly and SameSite attributes",P1,Not Executed,PRD: Session security
+TC_VWO_SEC_010,[Security] Session fixation,Valid credentials,Browser open; user navigated to https://app.vwo.com login page,"1. Note session ID cookie before login
+2. Log in
+3. Compare session ID",New session ID is issued after successful login,P1,Not Executed,
+TC_VWO_SEC_011,[Security] Session invalidation after logout,Captured session cookie,User logged in,"1. Copy session cookie
+2. Click 'Logout'
+3. Replay request with copied cookie",Old session token rejected (401/redirect to login),P1,Not Executed,
+TC_VWO_SEC_012,[Security] Autocomplete on password,N/A,Browser open; user navigated to https://app.vwo.com login page,1. Inspect Password field HTML attributes,"autocomplete set appropriately (e.g., current-password); no credentials cached in plain text",P3,Not Executed,
+TC_VWO_SEC_013,[Security] Clickjacking protection,N/A,Test HTML page embedding login URL in iframe,1. Open test page that loads app.vwo.com login inside an iframe,Page refuses to render in iframe (X-Frame-Options / CSP frame-ancestors),P2,Not Executed,
+TC_VWO_SEC_014,[Security] Error message - No user enumeration,Unregistered email vs registered email with wrong password,Browser open; user navigated to https://app.vwo.com login page,"1. Attempt login with unregistered email
+2. Attempt login with registered email + wrong password
+3. Compare messages and response time",Identical error messages and similar response time for both,P1,Not Executed,
+TC_VWO_SEC_015,[Security] CSRF protection on login,Forged cross-site POST,Attacker test page prepared,1. Submit login form from external origin without CSRF token,Request rejected; CSRF token/origin validation enforced,P2,Not Executed,
+TC_VWO_SEC_016,[Security] Password stored hashed,N/A,DB / backend access in test environment,"1. Create test user
+2. Inspect stored password in DB","Password stored as salted hash (e.g., bcrypt/argon2), never plain text",P1,Not Executed,PRD: Secure storage
+TC_VWO_UI_001,[UI] Page load - Elements present,N/A,Browser open; user navigated to https://app.vwo.com login page,"1. Navigate to login page
+2. Observe page elements","VWO logo, Email field, Password field, Remember me checkbox, Forgot Password link, Sign in button, Free trial link and SSO option are visible",P1,Not Executed,
+TC_VWO_UI_002,[UI] Auto-focus on Email field,N/A,Browser open,"1. Navigate to login page
+2. Observe cursor without clicking",Cursor is auto-focused in Email field,P3,Not Executed,PRD: Auto-focus
+TC_VWO_UI_003,[UI] Placeholder / label text,N/A,Browser open; user navigated to https://app.vwo.com login page,1. Observe Email and Password fields,Correct labels/placeholders displayed with no spelling errors,P3,Not Executed,
+TC_VWO_UI_004,[UI] Clickable labels,N/A,Browser open; user navigated to https://app.vwo.com login page,"1. Click the 'Email' label
+2. Click the 'Remember me' label",Clicking Email label focuses Email field; clicking Remember me label toggles checkbox,P3,Not Executed,PRD: Clickable labels
+TC_VWO_UI_005,[UI] Loading state on submit,Valid credentials,Registered active VWO account exists; Browser open; user navigated to https://app.vwo.com login page; network throttled to Slow 3G,"1. Type valid credentials
+2. Click 'Sign in'
+3. Observe button",Loader/spinner shown; Sign in button disabled to prevent double submit,P2,Not Executed,PRD: Loading states
+TC_VWO_UI_006,[UI] Error message styling,Invalid credentials,Browser open; user navigated to https://app.vwo.com login page,"1. Submit invalid credentials
+2. Observe error","Error shown near form in red/brand error style, readable and actionable",P3,Not Executed,
+TC_VWO_UI_007,[UI] Tab order,N/A,Browser open; user navigated to https://app.vwo.com login page,1. Press Tab repeatedly from page load,Focus moves logically: Email > Password > Remember me > Forgot Password > Sign in > other links,P2,Not Executed,PRD: Keyboard navigation
+TC_VWO_UI_008,[UI] Responsive - Mobile view,Device: iPhone 14 (390x844),DevTools device emulation,"1. Open login page in mobile emulation
+2. Tap Email field",Layout adapts without horizontal scroll; touch targets ≥44px; email keyboard (@ key) shown,P2,Not Executed,"PRD: Mobile-optimized, specialized keyboards"
+TC_VWO_UI_009,[UI] Responsive - Tablet view,Device: iPad (768x1024),DevTools device emulation,1. Open login page in tablet emulation,Layout renders correctly; no overlap/cut elements,P3,Not Executed,
+TC_VWO_UI_010,[UI] Theme - Light/Dark mode,N/A,Browser open; user navigated to https://app.vwo.com login page,"1. Switch OS/browser theme to Dark
+2. Reload login page
+3. Switch to Light",Login page renders correctly in both themes with readable contrast,P3,Not Executed,PRD: Theme support
+TC_VWO_UI_011,[UI] Product announcement banner,N/A,Browser open; user navigated to https://app.vwo.com login page,"1. Observe banner on login page
+2. Click banner link if present",New UI launch banner displayed; link opens correct page,P4,Not Executed,PRD: Product announcements
+TC_VWO_UI_012,[UI] Cross-browser compatibility,"Chrome, Firefox, Safari, Edge (latest)",Browsers installed,"1. Open login page in each browser
+2. Log in with valid credentials",Consistent rendering and successful login in all browsers,P2,Not Executed,
+TC_VWO_UI_013,[UI] Accessibility - Screen reader,NVDA / VoiceOver,Browser open; user navigated to https://app.vwo.com login page,"1. Enable screen reader
+2. Navigate through form with Tab","All fields, buttons and errors announced with proper ARIA labels",P2,Not Executed,PRD: WCAG 2.1 AA
+TC_VWO_UI_014,[UI] Accessibility - Color contrast,axe / Lighthouse,Browser open; user navigated to https://app.vwo.com login page,1. Run axe DevTools scan on login page,No WCAG 2.1 AA contrast violations,P3,Not Executed,
+TC_VWO_UI_015,[UI] Browser zoom 200%,Zoom: 200%,Browser open; user navigated to https://app.vwo.com login page,"1. Press Ctrl + '+' until 200%
+2. Observe form",All elements usable and readable; no content loss,P3,Not Executed,
+TC_VWO_UI_016,[UI] Performance - Page load time,Standard broadband,Lighthouse / DevTools,"1. Clear cache
+2. Load login page
+3. Measure load time",Login page loads within 2 seconds,P2,Not Executed,PRD: <2s page load
+TC_VWO_API_001,[API] API - Login valid credentials,"POST /login {email: valid, password: valid}",API client (Postman) configured,1. Send POST login request with valid JSON body,HTTP 200; session token/cookie returned; no password in response,P1,Not Executed,Endpoint path to be confirmed with dev
+TC_VWO_API_002,[API] API - Login invalid credentials,"POST /login {email: valid, password: wrong}",API client configured,1. Send POST login request with wrong password,HTTP 401 with generic error body,P1,Not Executed,
+TC_VWO_API_003,[API] API - Missing fields,POST /login {},API client configured,1. Send POST login request with empty body,HTTP 400 with validation error details,P2,Not Executed,
+TC_VWO_API_004,[API] API - Malformed JSON,POST /login body: {email:,API client configured,1. Send POST with malformed JSON,HTTP 400; no stack trace exposed,P2,Not Executed,
+TC_VWO_API_005,[API] API - Wrong HTTP method,GET /login with credentials as query params,API client configured,1. Send GET request to login endpoint,HTTP 405 Method Not Allowed; credentials not accepted via GET,P2,Not Executed,
+TC_VWO_API_006,[API] API - Rate limit response,20 rapid POST /login with wrong password,API client configured,1. Send 20 rapid login requests,HTTP 429 Too Many Requests returned after threshold,P1,Not Executed,
+TC_VWO_API_007,[API] API - Access protected resource without token,GET /dashboard (no auth),API client configured,1. Send request to dashboard API without session token,HTTP 401/redirect to login,P1,Not Executed,
+TC_VWO_API_008,[API] API - Expired/tampered token,Modified session token,API client configured,"1. Alter one character of a valid token
+2. Send request to protected endpoint",HTTP 401; request rejected,P1,Not Executed,
+TC_VWO_API_009,[API] API - Forgot password endpoint,POST /forgot-password {email: valid},API client configured,1. Send forgot password request,HTTP 200 with generic message; reset email triggered,P2,Not Executed,
+TC_VWO_API_010,[API] API - Response time,POST /login valid,API client configured,"1. Send login request 10 times
+2. Record response time",Average response time < 1 second,P3,Not Executed,
+TC_VWO_API_011,[API] API - Security headers,Any login response,API client configured,"1. Send login request
+2. Inspect response headers","Strict-Transport-Security, X-Content-Type-Options, CSP headers present",P2,Not Executed,
